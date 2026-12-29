@@ -134,13 +134,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
             } catch (error) {
 
-                console.error("Background removal error:", error);
+    console.error("Background removal error:", error);
 
-                bgStatus.textContent =
-                    "Background removal failed. Check your internet connection and try again.";
+    bgStatus.textContent =
+        "Error: " + (error.message || String(error));
 
-                alert("AI processing failed. Please try another image or retry.");
-
+    alert("AI Error: " + (error.message || String(error)));
             } finally {
 
                 bgButton.disabled = false;
