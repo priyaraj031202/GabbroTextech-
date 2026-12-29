@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GABBRO TEXTECH | AI Textile Design Studio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f6f4ed;
+    color: #193c32;
+}
+
+header {
+    background: #173d32;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+.hero {
+    padding: 75px 8%;
+    text-align: center;
+    background: #e9e6d9;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 6vw, 55px);
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
+    color: #52645a;
+}
+
+.gold {
+    color: #ad8750;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 15px 28px;
+    background: #173d32;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.studio {
+    padding: 60px 7%;
+    text-align: center;
+}
+
+.studio h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.upload-box {
+    max-width: 650px;
+    margin: auto;
+    padding: 35px 20px;
+    background: white;
+    border: 2px dashed #ad8750;
+    border-radius: 12px;
+}
+
+.upload-box h3 {
+    margin-bottom: 12px;
+}
+
+.upload-box p {
+    color: #777;
+    font-size: 14px;
+}
+
+input[type="file"] {
+    display: block;
+    margin: 22px auto;
+    max-width: 100%;
+}
+
+#imagePreview {
+    display: none;
+    max-width: 100%;
+    max-height: 400px;
+    margin: 20px auto;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+#imageInfo {
+    font-size: 13px;
+    color: #52645a;
+    margin-top: 10px;
+}
+
+.features {
+    padding: 55px 7%;
+    background: #173d32;
+    color: white;
+    text-align: center;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.card {
+    background: #245344;
+    padding: 25px;
+    border-radius: 9px;
+}
+
+.card h3 {
+    color: #e0c18b;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #e0e6e0;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+footer {
+    background: #102c24;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">GABBRO TEXTECH</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#studio">Design Studio</a>
+        <a href="#features">Features</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Where Textiles Meet <span class="gold">Technology</span></h1>
+
+    <p>
+        Discover a new creative world where inspiration,
+        digital intelligence and textile design come together.
+        Transform images into unique textile design concepts.
+    </p>
+
+    <a href="#studio">
+        <button class="button">Explore Design Studio</button>
+    </a>
+</section>
+
+<section class="studio" id="studio">
+
+    <h2>Creative Design Studio</h2>
+
+    <p class="subtitle">
+        Start your textile design journey with an image.
+    </p>
+
+    <div class="upload-box">
+
+        <h3>Upload Your Inspiration Image</h3>
+
+        <p>Choose a JPG, PNG or WEBP image from your device.</p>
+
+        <input
+            type="file"
+            id="imageUpload"
+            accept="image/jpeg,image/png,image/webp"
+        >
+
+        <img id="imagePreview" alt="Uploaded image preview">
+
+        <p id="imageInfo"></p>
+
+        <button class="button" id="removeImage" style="display:none">
+            Remove Image
+        </button>
+
+    </div>
+</section>
+
+<section class="features" id="features">
+
+    <h2>Our Creative Technologies</h2>
+
+    <div class="feature-grid">
+
+        <div class="card">
+            <h3>Motif Intelligence</h3>
+            <p>Explore the shapes, forms and visual elements of inspiration images.</p>
+        </div>
+
+        <div class="card">
+            <h3>Smart Cutout</h3>
+            <p>Prepare images for future background removal and motif editing.</p>
+        </div>
+
+        <div class="card">
+            <h3>Pattern Studio</h3>
+            <p>Develop original textile patterns and repeat concepts.</p>
+        </div>
+
+        <div class="card">
+            <h3>Colour Intelligence</h3>
+            <p>Explore creative colour directions for textile collections.</p>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    GABBRO TEXTECH © 2026 |
+    Where Textiles Meet Technology
+</footer>
+
+<script>
+const upload = document.getElementById("imageUpload");
+const preview = document.getElementById("imagePreview");
+const info = document.getElementById("imageInfo");
+const removeButton = document.getElementById("removeImage");
+
+let imageURL = null;
+
+upload.addEventListener("change", function() {
+
+    const file = upload.files[0];
+
+    if (!file) return;
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        alert("Please select a JPG, PNG or WEBP image.");
+        upload.value = "";
+        return;
+    }
+
+    if (imageURL) URL.revokeObjectURL(imageURL);
+
+    imageURL = URL.createObjectURL(file);
+
+    preview.onload = function() {
+        preview.style.display = "block";
+        removeButton.style.display = "inline-block";
+
+        info.textContent =
+            file.name + " | " +
+            preview.naturalWidth + " × " +
+            preview.naturalHeight + " pixels";
+    };
+
+    preview.onerror = function() {
+        alert("Unable to display this image. Please try another.");
+    };
+
+    preview.src = imageURL;
+});
+
+removeButton.addEventListener("click", function() {
+
+    if (imageURL) URL.revokeObjectURL(imageURL);
+
+    imageURL = null;
+    upload.value = "";
+    preview.removeAttribute("src");
+    preview.style.display = "none";
+    info.textContent = "";
+    removeButton.style.display = "none";
+
+});
+</script>
+
+</body>
+</html>
