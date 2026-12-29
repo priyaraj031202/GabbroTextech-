@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+--green: #153d32;
+--dark: #102c25;
+--gold: #b89a62;
+--cream: #f7f5ef;
+--white: #ffffff;
+--text: #25352e;
+--muted: #777d75;
+}
+
+* {
+  margin: 0;
+    padding: 0;
+      box-sizing: border-box;
+        }
+
+        html {
+        scroll-behavior: smooth;
+        }
+
+        body {
+        font-family: 'DM Sans', sans-serif;
+        background: var(--cream);
+        color: var(--text);
+        line-height: 1.7;
+        }
+
+        .header {
+        min-height: 78px;
+        padding: 18px 7%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--white);
+        border-bottom: 1px solid #e9e5dc;
+        }
+
+        .logo {
+        font-size: 21px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        color: var(--green);
+        }
+
+        .logo span {
+        color: var(--gold);
+        }
+
+        nav {
+        display: flex;
+        gap: 30px;
+        }
+
+        nav a {
+        text-decoration: none;
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 600;
+        }
+
+        nav a:hover {
+        color: var(--gold);
+        }
+
+        .hero {
+        min-height: 570px;
+        padding: 120px 10%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        background:
+        linear-gradient(90deg, rgba(12,39,31,.96), rgba(12,39,31,.75)),
+        var(--green);
+        color: white;
+        }
+
+        .eyebrow {
+        color: var(--gold);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        margin-bottom: 20px;
+        }
+
+        .hero h1 {
+        max-width: 780px;
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(38px, 6vw, 70px);
+        line-height: 1.16;
+        margin-bottom: 25px;
+        }
+
+        .hero > p:not(.eyebrow) {
+        max-width: 550px;
+        color: #e0e6df;
+        font-size: 16px;
+        margin-bottom: 35px;
+        }
+
+        .button {
+        display: inline-block;
+        padding: 14px 27px;
+        background: var(--gold);
+        color: #142c23;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 13px;
+        border-radius: 3px;
+        transition: .3s;
+        }
+
+        .button:hover {
+        background: white;
+        transform: translateY(-3px);
+        }
+
+        .studio,
+        .about {
+        padding: 95px 8%;
+        text-align: center;
+        }
+
+        .studio h2,
+        .about h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(30px, 4vw, 43px);
+        color: var(--green);
+        margin-bottom: 15px;
+        }
+
+        .studio > p:not(.eyebrow),
+        .about p {
+        color: var(--muted);
+        }
+
+        .upload-box {
+        max-width: 680px;
+        margin: 45px auto 0;
+        padding: 55px 25px;
+        background: white;
+        border: 1px dashed var(--gold);
+        border-radius: 8px;
+        }
+
+        .upload-box h3 {
+        color: var(--green);
+        font-family: 'Playfair Display', serif;
+        font-size: 25px;
+        margin-bottom: 10px;
+        }
+
+        .upload-box p {
+        color: var(--muted);
+        margin-bottom: 22px;
+        }
+
+        input[type="file"] {
+        max-width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd8cd;
+        border-radius: 4px;
+        background: var(--cream);
+        }
+
+        #imagePreview {
+        display: block;
+        max-width: 100%;
+        max-height: 420px;
+        object-fit: contain;
+        margin: 25px auto 0;
+        border-radius: 5px;
+        }
+
+        .about {
+        background: #eeece4;
+        }
+
+        .about p {
+        max-width: 650px;
+        margin: 15px auto 0;
+        }
+
+        footer {
+        padding: 25px;
+        text-align: center;
+        background: var(--dark);
+        color: #e4e7df;
+        font-size: 12px;
+        }
+
+        @media (max-width: 650px) {
+        .header {
+        padding: 16px 5%;
+        flex-direction: column;
+        gap: 13px;
+        }
+
+        nav {
+            gap: 17px;
+                flex-wrap: wrap;
+                    justify-content: center;
+                    }
+
+                    nav a {
+                        font-size: 11px;
+                        }
+
+                        .hero {
+                            min-height: 480px;
+                                padding: 85px 7%;
+                                }
+
+                                .studio,
+                                .about {
+                                    padding: 65px 6%;
+                                    }
+
+                                    .upload-box {
+                                        padding: 35px 15px;
+                                        }
+
+                                        }
