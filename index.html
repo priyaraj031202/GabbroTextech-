@@ -169,6 +169,71 @@ footer {
     padding: 25px;
     font-size: 13px;
 }
+    /* DESIGN STUDIO IMAGE CONTAINER */
+
+.upload-box {
+    width: 100%;
+    max-width: 650px;
+    overflow: hidden;
+}
+
+/* BACKGROUND REMOVAL AREA */
+
+.background-removal-tools {
+    width: 100%;
+    max-width: 100%;
+    margin: 25px auto 0;
+    padding: 15px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: #f6f4ed;
+    border-radius: 10px;
+}
+
+#bgStatus {
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+.result-preview {
+    width: 100%;
+    max-width: 100%;
+    min-height: 200px;
+    padding: 15px;
+    margin: 15px auto;
+    background: white;
+    border: 1px solid #ded8c9;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#bgResult {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 350px;
+    object-fit: contain;
+    margin: 15px auto;
+}
+
+#downloadTransparent {
+    max-width: 100%;
+}
+
+@media (max-width: 650px) {
+    .background-removal-tools {
+        padding: 10px;
+    }
+
+    #bgResult {
+        max-height: 250px;
+    }
+}
 </style>
 </head>
 
