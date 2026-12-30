@@ -288,27 +288,39 @@ bgStatus.textContent =
         });
     }
 
-    // DOWNLOAD TRANSPARENT PNG
+    // DOWNLOAD EDITED TRANSPARENT PNG
 
-    if (downloadButton) {
+if (downloadButton) {
 
-        downloadButton.addEventListener("click", function () {
+    downloadButton.addEventListener("click", function () {
 
-            if (!resultURL) return;
+        if (!editorCanvas || !originalEditorImage) {
+            alert("Please remove the background first.");
+            return;
+        }
+
+        editorCanvas.toBlob(function (blob) {
+
+            if (!blob) {
+                alert("Unable to create PNG.");
+                return;
+            }
 
             const link = document.createElement("a");
 
-            link.href = resultURL;
-            link.download = "gabbro-transparent-image.png";
+            const url = URL.createObjectURL(blob);
+
+            link.href = url;
+            link.download = "gabbro-edited-design.png";
 
             document.body.appendChild(link);
             link.click();
             link.remove();
 
-        });
+            URL.revokeObjectURL(url);
 
-    }
+        }, "image/png");
 
-    console.log("GABBRO TEXTECH Studio initialized.");
+    });
 
-});
+}
