@@ -324,3 +324,125 @@ if (downloadButton) {
     });
 
 }
+// AI DESIGN INTELLIGENCE - COLOUR ANALYSIS
+
+const analyseButton = document.getElementById("analyseDesign");
+const analysisResults = document.getElementById("analysisResults");
+const mainSubject = document.getElementById("mainSubject");
+const colourPalette = document.getElementById("colourPalette");
+const designCharacteristics = document.getElementById("designCharacteristics");
+const textileDirections = document.getElementById("textileDirections");
+
+if (analyseButton) {
+
+    analyseButton.addEventListener("click", function () {
+
+        const file = upload.files[0];
+
+        if (!file) {
+            alert("Please upload an image first.");
+            return;
+        }
+
+        analyseButton.disabled = true;
+        analyseButton.textContent = "Analysing Colours...";
+
+        const image = new Image();
+        const analysisURL = URL.createObjectURL(file);
+
+        image.onload = function () {
+
+            const canvas = document.createElement("canvas");
+            const context = canvas.getContext("2d");
+
+            canvas.width = 80;
+            canvas.height = 80;
+
+            context.drawImage(image, 0, 0, 80, 80);
+
+            const pixels = context.getImageData(
+                0, 0, 80, 80
+            ).data;
+
+            const colours = {};
+
+            for (let i = 0; i < pixels.length; i += 16) {
+
+                if (pixels[i + 3] < 128) continue;
+
+                const r = Math.min(255, Math.round(pixels[i] / 32) * 32);
+                const g = Math.min(255, Math.round(pixels[i + 1] / 32) * 32);
+                const b = Math.min(255, Math.round(pixels[i + 2] / 32) * 32);
+
+                const hex = "#" +
+                    [r, g, b].map(v =>
+                        v.toString(16).padStart(2, "0")
+                    ).join("");
+
+                colours[hex] = (colours[hex] || 0) + 1;
+            }
+
+            const dominantColours = Object.entries(colours)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 6);
+
+            colourPalette.innerHTML = "";
+
+            dominantColours.forEach(([colour]) => {
+
+                const item = document.createElement("div");
+
+                const swatch = document.createElement("div");
+                swatch.className = "colour-swatch";
+                swatch.style.backgroundColor = colour;
+
+                const label = document.createElement("p");
+                label.textContent = colour;
+
+                item.appendChild(swatch);
+                item.appendChild(label);
+
+                colourPalette.appendChild(item);
+
+            });
+
+            mainSubject.textContent =
+                "Subject recognition will be added in the next development stage.";
+
+            designCharacteristics.textContent =
+                "Image dimensions: " +
+                image.naturalWidth + " × " +
+                image.naturalHeight +
+                " pixels. Dominant colours extracted successfully.";
+
+            textileDirections.textContent =
+                "Explore floral motifs, abstract patterns, geometric prints and contemporary textile collections using this colour palette.";
+
+            analysisResults.style.display = "block";
+
+            analyseButton.disabled = false;
+            analyseButton.textContent = "Analyse My Design";
+
+            URL.revokeObjectURL(analysisURL);
+
+        };
+
+        image.onerror = function () {
+
+            alert("Unable to analyse this image.");
+
+            analyseButton.disabled = false;
+            analyseButton.textContent = "Analyse My Design";
+
+            URL.revokeObjectURL(analysisURL);
+
+        };
+
+        image.src = analysisURL;
+
+    });
+
+}
+    console.log("GABBRO TEXTECH Studio initialized.");
+
+});
