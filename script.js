@@ -324,7 +324,7 @@ if (downloadButton) {
     });
 
 }
-// AI DESIGN INTELLIGENCE - COLOUR ANALYSIS
+// AI DESIGN INTELLIGENCE - SUBJECT + COLOUR ANALYSIS
 
 const analyseButton = document.getElementById("analyseDesign");
 const analysisResults = document.getElementById("analysisResults");
@@ -333,9 +333,26 @@ const colourPalette = document.getElementById("colourPalette");
 const designCharacteristics = document.getElementById("designCharacteristics");
 const textileDirections = document.getElementById("textileDirections");
 
+let mobileNetModel = null;
+
+function loadScript(src) {
+    return new Promise((resolve, reject) => {
+
+        const script = document.createElement("script");
+        script.src = src;
+
+        script.onload = resolve;
+        script.onerror = () => reject(
+            new Error("Unable to load AI library.")
+        );
+
+        document.head.appendChild(script);
+    });
+}
+
 if (analyseButton) {
 
-    analyseButton.addEventListener("click", function () {
+    analyseButton.addEventListener("click", async function () {
 
         const file = upload.files[0];
 
@@ -345,12 +362,79 @@ if (analyseButton) {
         }
 
         analyseButton.disabled = true;
-        analyseButton.textContent = "Analysing Colours...";
+        analyseButton.textContent = "Loading AI Model...";
 
-        const image = new Image();
         const analysisURL = URL.createObjectURL(file);
+        const image = new Image();
 
-        image.onload = function () {
+        try {
+
+            await new Promise((resolve, reject) => {
+
+                image.onload = resolve;
+                image.onerror = reject;
+                image.src = analysisURL;
+
+            });
+
+            // LOAD TENSORFLOW AND MOBILENET
+
+            if (!window.tf) {
+
+                await loadScript(
+                    "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"
+                );
+
+            }
+
+            if (!window.mobilenet) {
+
+                await loadScript(
+                    "https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"
+                );
+
+            }
+
+            // LOAD AI MODEL
+
+            if (!mobileNetModel) {
+
+                analyseButton.textContent =
+                    "Downloading AI Model...";
+
+                mobileNetModel = await mobilenet.load({
+                    version: 2,
+                    alpha: 0.5
+                });
+
+            }
+
+            // RECOGNISE IMAGE SUBJECT
+
+            analyseButton.textContent =
+                "Recognising Image...";
+
+            const predictions =
+                await mobileNetModel.classify(image, 5);
+
+            mainSubject.innerHTML = "";
+
+            predictions.slice(0, 3).forEach((prediction, index) => {
+
+                const item = document.createElement("p");
+
+                item.textContent =
+                    (index + 1) + ". " +
+                    prediction.className +
+                    " — " +
+                    (prediction.probability * 100).toFixed(1) +
+                    "% confidence";
+
+                mainSubject.appendChild(item);
+
+            });
+
+            // COLOUR EXTRACTION
 
             const canvas = document.createElement("canvas");
             const context = canvas.getContext("2d");
@@ -370,9 +454,17 @@ if (analyseButton) {
 
                 if (pixels[i + 3] < 128) continue;
 
-                const r = Math.min(255, Math.round(pixels[i] / 32) * 32);
-                const g = Math.min(255, Math.round(pixels[i + 1] / 32) * 32);
-                const b = Math.min(255, Math.round(pixels[i + 2] / 32) * 32);
+                const r = Math.min(
+                    255, Math.round(pixels[i] / 32) * 32
+                );
+
+                const g = Math.min(
+                    255, Math.round(pixels[i + 1] / 32) * 32
+                );
+
+                const b = Math.min(
+                    255, Math.round(pixels[i + 2] / 32) * 32
+                );
 
                 const hex = "#" +
                     [r, g, b].map(v =>
@@ -380,6 +472,7 @@ if (analyseButton) {
                     ).join("");
 
                 colours[hex] = (colours[hex] || 0) + 1;
+
             }
 
             const dominantColours = Object.entries(colours)
@@ -406,39 +499,47 @@ if (analyseButton) {
 
             });
 
-            mainSubject.textContent =
-                "Subject recognition will be added in the next development stage.";
+            // DESIGN CHARACTERISTICS
 
             designCharacteristics.textContent =
                 "Image dimensions: " +
                 image.naturalWidth + " × " +
                 image.naturalHeight +
-                " pixels. Dominant colours extracted successfully.";
+                " pixels. AI subject recognition and colour extraction completed.";
+
+            // TEXTILE DIRECTIONS
+
+            const subject =
+                predictions[0].className.toLowerCase();
 
             textileDirections.textContent =
-                "Explore floral motifs, abstract patterns, geometric prints and contemporary textile collections using this colour palette.";
+                "Create textile designs inspired by " +
+                subject +
+                ". Explore motif variations, decorative repeats, " +
+                "coordinated colour palettes and contemporary fabric prints.";
 
             analysisResults.style.display = "block";
 
-            analyseButton.disabled = false;
-            analyseButton.textContent = "Analyse My Design";
+        } catch (error) {
+
+            console.error("Design analysis error:", error);
+
+            mainSubject.textContent =
+                "AI recognition failed. Please try again.";
+
+            alert(
+                "AI analysis error: " +
+                (error.message || String(error))
+            );
+
+        } finally {
 
             URL.revokeObjectURL(analysisURL);
 
-        };
-
-        image.onerror = function () {
-
-            alert("Unable to analyse this image.");
-
             analyseButton.disabled = false;
             analyseButton.textContent = "Analyse My Design";
 
-            URL.revokeObjectURL(analysisURL);
-
-        };
-
-        image.src = analysisURL;
+        }
 
     });
 
