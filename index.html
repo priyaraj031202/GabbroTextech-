@@ -302,6 +302,45 @@ footer {
         <h4>Transparent Image Preview</h4>
         <img id="bgResult" alt="Transparent preview">
     </div>
+    <!-- MANUAL IMAGE EDITOR -->
+
+<div class="manual-editor" id="manualEditor" style="display:none;">
+
+    <h3>Manual Image Editor</h3>
+
+    <p>Erase unwanted areas or restore removed portions.</p>
+
+    <div class="editor-tools">
+
+        <button type="button" id="eraseTool" class="button">
+            Erase
+        </button>
+
+        <button type="button" id="restoreTool" class="button">
+            Restore
+        </button>
+
+    </div>
+
+    <label for="brushSize">Brush Size</label>
+
+    <input
+        type="range"
+        id="brushSize"
+        min="5"
+        max="100"
+        value="25"
+    >
+
+    <button type="button" id="resetEditor" class="button">
+        Reset Image
+    </button>
+
+    <div class="editor-canvas-container">
+        <canvas id="editorCanvas"></canvas>
+    </div>
+
+</div>
 
     <button class="button" id="downloadTransparent" disabled>
         Download Transparent PNG
