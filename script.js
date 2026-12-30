@@ -17,14 +17,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let imageURL = null;
     let resultURL = null;
-
-    function removeImage() {
-
-        if (imageURL) URL.revokeObjectURL(imageURL);
-        if (resultURL) URL.revokeObjectURL(resultURL);
-
-        imageURL = null;
-        resultURL = null;
 // MANUAL IMAGE EDITOR
 
 const manualEditor = document.getElementById("manualEditor");
@@ -142,6 +134,14 @@ resetEditor.addEventListener("click", function () {
 
     editorContext.drawImage(originalEditorImage, 0, 0);
 });
+    function removeImage() {
+
+        if (imageURL) URL.revokeObjectURL(imageURL);
+        if (resultURL) URL.revokeObjectURL(resultURL);
+
+        imageURL = null;
+        resultURL = null;
+
         upload.value = "";
         preview.removeAttribute("src");
         preview.style.display = "none";
