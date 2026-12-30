@@ -30,6 +30,17 @@ const restoreTool = document.getElementById("restoreTool");
 const brushSize = document.getElementById("brushSize");
 const resetEditor = document.getElementById("resetEditor");
 
+// CROP TOOL ELEMENTS
+
+const cropTool = document.getElementById("cropTool");
+const applyCrop = document.getElementById("applyCrop");
+const cancelCrop = document.getElementById("cancelCrop");
+
+let cropMode = false;
+let cropStart = null;
+let cropEnd = null;
+let cropSnapshot = null;
+
 let editorContext = editorCanvas.getContext("2d");
 let originalEditorImage = null;
 let activeTool = "erase";
@@ -68,27 +79,45 @@ restoreTool.addEventListener("click", function () {
     activeTool = "restore";
 });
 
-function drawOnCanvas(event) {
+// ==================================
+// IMAGE EDITING AND CROP FUNCTION
+// ==================================
 
-    if (!isDrawing) return;
-
+function getCanvasPosition(event) {
     const rect = editorCanvas.getBoundingClientRect();
 
-    const x = (event.clientX - rect.left) *
-        (editorCanvas.width / rect.width);
+    return {
+        x: (event.clientX - rect.left) *
+            (editorCanvas.width / rect.width),
 
-    const y = (event.clientY - rect.top) *
-        (editorCanvas.height / rect.height);
+        y: (event.clientY - rect.top) *
+            (editorCanvas.height / rect.height)
+    };
+}
+
+function drawOnCanvas(event) {
+
+    if (!isDrawing || cropMode) return;
+
+    const position = getCanvasPosition(event);
 
     const size = Number(brushSize.value) *
-        (editorCanvas.width / rect.width);
+        (editorCanvas.width /
+        editorCanvas.getBoundingClientRect().width);
 
     if (activeTool === "erase") {
 
         editorContext.globalCompositeOperation = "destination-out";
 
         editorContext.beginPath();
-        editorContext.arc(x, y, size / 2, 0, Math.PI * 2);
+        editorContext.arc(
+            position.x,
+            position.y,
+            size / 2,
+            0,
+            Math.PI * 2
+        );
+
         editorContext.fill();
 
     } else {
@@ -98,45 +127,188 @@ function drawOnCanvas(event) {
         editorContext.save();
 
         editorContext.beginPath();
-        editorContext.arc(x, y, size / 2, 0, Math.PI * 2);
+        editorContext.arc(
+            position.x,
+            position.y,
+            size / 2,
+            0,
+            Math.PI * 2
+        );
+
         editorContext.clip();
 
         editorContext.drawImage(
             originalEditorImage,
-            0, 0
+            0,
+            0
         );
 
         editorContext.restore();
     }
+
+    editorContext.globalCompositeOperation = "source-over";
 }
 
-editorCanvas.addEventListener("pointerdown", function (event) {
-    isDrawing = true;
-    editorCanvas.setPointerCapture(event.pointerId);
-    drawOnCanvas(event);
+
+// ==================================
+// ERASE AND RESTORE
+// ==================================
+
+eraseTool.addEventListener("click", function () {
+
+    cropMode = false;
+    activeTool = "erase";
+
+    applyCrop.disabled = true;
+    cancelCrop.disabled = true;
+
+    bgStatus.textContent = "Erase tool selected.";
 });
 
-editorCanvas.addEventListener("pointermove", drawOnCanvas);
+restoreTool.addEventListener("click", function () {
 
-editorCanvas.addEventListener("pointerup", function () {
+    cropMode = false;
+    activeTool = "restore";
+
+    applyCrop.disabled = true;
+    cancelCrop.disabled = true;
+
+    bgStatus.textContent = "Restore tool selected.";
+});
+
+
+// ==================================
+// CROP MODE
+// ==================================
+
+cropTool.addEventListener("click", function () {
+
+    cropMode = true;
     isDrawing = false;
-});
 
-editorCanvas.addEventListener("pointercancel", function () {
-    isDrawing = false;
-});
+    cropStart = null;
+    cropEnd = null;
 
-resetEditor.addEventListener("click", function () {
-
-    if (!originalEditorImage) return;
-
-    editorContext.clearRect(
-        0, 0,
+    cropSnapshot = editorContext.getImageData(
+        0,
+        0,
         editorCanvas.width,
         editorCanvas.height
     );
 
-    editorContext.drawImage(originalEditorImage, 0, 0);
+    applyCrop.disabled = true;
+    cancelCrop.disabled = false;
+
+    bgStatus.textContent =
+        "Drag your finger or mouse over the image to select the crop area.";
+});
+
+
+// ==================================
+// POINTER EVENTS
+// ==================================
+
+editorCanvas.addEventListener("pointerdown", function (event) {
+
+    event.preventDefault();
+
+    editorCanvas.setPointerCapture(event.pointerId);
+
+    if (cropMode) {
+
+        cropStart = getCanvasPosition(event);
+        cropEnd = cropStart;
+
+        isDrawing = true;
+
+        return;
+    }
+
+    isDrawing = true;
+
+    drawOnCanvas(event);
+});
+
+
+editorCanvas.addEventListener("pointermove", function (event) {
+
+    if (!isDrawing) return;
+
+    if (cropMode) {
+
+        cropEnd = getCanvasPosition(event);
+
+        editorContext.putImageData(cropSnapshot, 0, 0);
+
+        const width = cropEnd.x - cropStart.x;
+        const height = cropEnd.y - cropStart.y;
+
+        editorContext.save();
+
+        editorContext.strokeStyle = "#D4A64A";
+        editorContext.lineWidth = 3;
+        editorContext.setLineDash([8, 5]);
+
+        editorContext.strokeRect(
+            cropStart.x,
+            cropStart.y,
+            width,
+            height
+        );
+
+        editorContext.restore();
+
+        return;
+    }
+
+    drawOnCanvas(event);
+});
+
+
+editorCanvas.addEventListener("pointerup", function (event) {
+
+    if (cropMode && isDrawing) {
+
+        cropEnd = getCanvasPosition(event);
+
+        editorContext.putImageData(cropSnapshot, 0, 0);
+
+        const width = Math.abs(cropEnd.x - cropStart.x);
+        const height = Math.abs(cropEnd.y - cropStart.y);
+
+        if (width > 5 && height > 5) {
+
+            editorContext.save();
+
+            editorContext.strokeStyle = "#D4A64A";
+            editorContext.lineWidth = 3;
+            editorContext.setLineDash([8, 5]);
+
+            editorContext.strokeRect(
+                Math.min(cropStart.x, cropEnd.x),
+                Math.min(cropStart.y, cropEnd.y),
+                width,
+                height
+            );
+
+            editorContext.restore();
+
+            applyCrop.disabled = false;
+
+        } else {
+
+            cropEnd = null;
+            applyCrop.disabled = true;
+        }
+    }
+
+    isDrawing = false;
+});
+
+
+editorCanvas.addEventListener("pointercancel", function () {
+
+    isDrawing = false;
 });
     function removeImage() {
 
