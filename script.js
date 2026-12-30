@@ -20,7 +20,10 @@ document.addEventListener("DOMContentLoaded", function () {
 // MANUAL IMAGE EDITOR
 
 const manualEditor = document.getElementById("manualEditor");
-    console.log("Manual editor:", manualEditor);
+    const manualEditor = document.getElementById("manualEditor");
+const editorCanvas = document.getElementById("editorCanvas");
+
+console.log("Manual editor:", manualEditor);
 console.log("Editor canvas:", editorCanvas);
 const editorCanvas = document.getElementById("editorCanvas");
 const eraseTool = document.getElementById("eraseTool");
