@@ -343,6 +343,30 @@ footer {
     border: 2px solid white;
     box-shadow: 0 1px 5px #999;
 }
+    /* CROP TOOL */
+
+.crop-tools {
+    width: 100%;
+    margin-top: 20px;
+    padding: 18px;
+    background: #f6f4ed;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.crop-tools h4 {
+    color: #173d32;
+    margin-bottom: 15px;
+}
+
+.crop-tools button {
+    margin: 5px;
+}
+
+.crop-tools button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
 @media (max-width: 650px) {
     .background-removal-tools {
         padding: 10px;
@@ -437,6 +461,23 @@ footer {
         <button type="button" id="restoreTool" class="button">
             Restore
         </button>
+
+    </div>
+    <div class="crop-tools">
+
+    <h4>Crop Image</h4>
+
+    <button type="button" id="cropTool" class="button">
+        Start Crop
+    </button>
+
+    <button type="button" id="applyCrop" class="button" disabled>
+        Apply Crop
+    </button>
+
+    <button type="button" id="cancelCrop" class="button" disabled>
+        Cancel Crop
+    </button>
 
     </div>
 
