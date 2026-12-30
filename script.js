@@ -25,7 +25,123 @@ document.addEventListener("DOMContentLoaded", function () {
 
         imageURL = null;
         resultURL = null;
+// MANUAL IMAGE EDITOR
 
+const manualEditor = document.getElementById("manualEditor");
+const editorCanvas = document.getElementById("editorCanvas");
+const eraseTool = document.getElementById("eraseTool");
+const restoreTool = document.getElementById("restoreTool");
+const brushSize = document.getElementById("brushSize");
+const resetEditor = document.getElementById("resetEditor");
+
+let editorContext = editorCanvas.getContext("2d");
+let originalEditorImage = null;
+let activeTool = "erase";
+let isDrawing = false;
+
+function loadEditorImage(imageSource) {
+
+    const image = new Image();
+
+    image.onload = function () {
+
+        editorCanvas.width = image.naturalWidth;
+        editorCanvas.height = image.naturalHeight;
+
+        originalEditorImage = image;
+
+        editorContext.clearRect(
+            0, 0,
+            editorCanvas.width,
+            editorCanvas.height
+        );
+
+        editorContext.drawImage(image, 0, 0);
+
+        manualEditor.style.display = "block";
+    };
+
+    image.src = imageSource;
+}
+
+eraseTool.addEventListener("click", function () {
+    activeTool = "erase";
+});
+
+restoreTool.addEventListener("click", function () {
+    activeTool = "restore";
+});
+
+function drawOnCanvas(event) {
+
+    if (!isDrawing) return;
+
+    const rect = editorCanvas.getBoundingClientRect();
+
+    const x = (event.clientX - rect.left) *
+        (editorCanvas.width / rect.width);
+
+    const y = (event.clientY - rect.top) *
+        (editorCanvas.height / rect.height);
+
+    const size = Number(brushSize.value) *
+        (editorCanvas.width / rect.width);
+
+    if (activeTool === "erase") {
+
+        editorContext.globalCompositeOperation = "destination-out";
+
+        editorContext.beginPath();
+        editorContext.arc(x, y, size / 2, 0, Math.PI * 2);
+        editorContext.fill();
+
+    } else {
+
+        editorContext.globalCompositeOperation = "source-over";
+
+        editorContext.save();
+
+        editorContext.beginPath();
+        editorContext.arc(x, y, size / 2, 0, Math.PI * 2);
+        editorContext.clip();
+
+        editorContext.drawImage(
+            originalEditorImage,
+            0, 0
+        );
+
+        editorContext.restore();
+    }
+}
+
+editorCanvas.addEventListener("pointerdown", function (event) {
+    isDrawing = true;
+    editorCanvas.setPointerCapture(event.pointerId);
+    drawOnCanvas(event);
+});
+
+editorCanvas.addEventListener("pointermove", drawOnCanvas);
+
+editorCanvas.addEventListener("pointerup", function () {
+    isDrawing = false;
+});
+
+editorCanvas.addEventListener("pointercancel", function () {
+    isDrawing = false;
+});
+
+resetEditor.addEventListener("click", function () {
+
+    if (!originalEditorImage) return;
+
+    editorContext.clearRect(
+        0, 0,
+        editorCanvas.width,
+        editorCanvas.height
+    );
+
+    editorContext.drawImage(originalEditorImage, 0, 0);
+});
         upload.value = "";
         preview.removeAttribute("src");
         preview.style.display = "none";
@@ -140,11 +256,14 @@ if (typeof removeBackgroundAI !== "function") {
 });
                 resultURL = URL.createObjectURL(resultBlob);
 
-                bgResult.src = resultURL;
-                bgResult.style.display = "block";
+bgResult.src = resultURL;
+bgResult.style.display = "block";
 
-                bgStatus.textContent =
-                    "Background removed successfully!";
+// Load transparent image into manual editor
+loadEditorImage(resultURL);
+
+bgStatus.textContent =
+    "Background removed successfully! You can now edit your image.";
 
                 if (downloadButton) downloadButton.disabled = false;
 
