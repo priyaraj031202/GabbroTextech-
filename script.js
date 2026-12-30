@@ -310,6 +310,83 @@ editorCanvas.addEventListener("pointercancel", function () {
 
     isDrawing = false;
 });
+    // ==================================
+// APPLY CROP - FIXED VERSION
+// ==================================
+
+applyCrop.addEventListener("click", function () {
+
+    if (!cropStart || !cropEnd || !cropSnapshot) {
+        alert("Please select an image area first.");
+        return;
+    }
+
+    const left = Math.min(cropStart.x, cropEnd.x);
+    const top = Math.min(cropStart.y, cropEnd.y);
+
+    const width = Math.abs(cropEnd.x - cropStart.x);
+    const height = Math.abs(cropEnd.y - cropStart.y);
+
+    if (width < 5 || height < 5) {
+        alert("Please select a larger area.");
+        return;
+    }
+
+    const tempCanvas = document.createElement("canvas");
+
+    tempCanvas.width = Math.round(width);
+    tempCanvas.height = Math.round(height);
+
+    const tempContext = tempCanvas.getContext("2d");
+
+    tempContext.drawImage(
+        editorCanvas,
+        left,
+        top,
+        width,
+        height,
+        0,
+        0,
+        tempCanvas.width,
+        tempCanvas.height
+    );
+
+    const croppedImage = new Image();
+
+    croppedImage.onload = function () {
+
+        editorCanvas.width = tempCanvas.width;
+        editorCanvas.height = tempCanvas.height;
+
+        editorContext = editorCanvas.getContext("2d");
+
+        editorContext.clearRect(
+            0,
+            0,
+            editorCanvas.width,
+            editorCanvas.height
+        );
+
+        editorContext.drawImage(croppedImage, 0, 0);
+
+        originalEditorImage = croppedImage;
+
+        cropMode = false;
+        isDrawing = false;
+
+        cropStart = null;
+        cropEnd = null;
+        cropSnapshot = null;
+
+        applyCrop.disabled = true;
+        cancelCrop.disabled = true;
+
+        bgStatus.textContent = "Image cropped successfully!";
+    };
+
+    croppedImage.src = tempCanvas.toDataURL("image/png");
+
+});
     function removeImage() {
 
         if (imageURL) URL.revokeObjectURL(imageURL);
