@@ -112,16 +112,32 @@ document.addEventListener("DOMContentLoaded", function () {
                     "Loading AI engine... First use may take some time.";
 
                 const module = await import(
-                    "https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm"
-                );
+    "https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm"
+);
 
-                const removeBackgroundAI = module.default;
+const removeBackgroundAI =
+    module.removeBackground || module.default;
+
+if (typeof removeBackgroundAI !== "function") {
+    throw new Error("AI engine failed to initialize.");
+}
 
                 bgStatus.textContent =
                     "AI is analysing your image. Please wait...";
 
-                const resultBlob = await removeBackgroundAI(file);
+                const resultBlob = await removeBackgroundAI(file, {
+    model: "isnet_quint8",
+    device: "cpu",
+    debug: true,
+    progress: (key, current, total) => {
+        const percent = total
+            ? Math.round(current / total * 100)
+            : 0;
 
+        bgStatus.textContent =
+            "Loading AI model: " + percent + "%";
+    }
+});
                 resultURL = URL.createObjectURL(resultBlob);
 
                 bgResult.src = resultURL;
