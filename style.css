@@ -223,3 +223,57 @@
                                         }
 
                                         }
+/* AI Background Removal Result */
+
+.background-removal-tools {
+    width: 100%;
+    max-width: 680px;
+    margin: 30px auto;
+    padding: 20px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.result-preview {
+    width: 100%;
+    min-height: 220px;
+    padding: 15px;
+    margin: 20px auto;
+    background: white;
+    border: 1px solid #e9e5dc;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+#bgResult {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 350px;
+    object-fit: contain;
+    margin: 15px auto;
+}
+
+#downloadTransparent {
+    margin-top: 15px;
+}
+
+@media (max-width: 650px) {
+    .background-removal-tools {
+        padding: 12px;
+    }
+
+    .result-preview {
+        min-height: 180px;
+    }
+
+    #bgResult {
+        max-height: 280px;
+    }
+}
